@@ -59,6 +59,3 @@
 :root[data-map-theme=current-light] :is(#bookBody p,#bookQuery,.bookType,.bookBar h2){color:var(--mt-ink)}
 :root[data-map-theme=current-light] :is(.bookLine,.bookBack,#bookClose){color:var(--mt-accent)}
 :root[data-map-theme=current-light] :is(.bookRow,.bookGrid button):hover{background:var(--mt-soft)}
-
-/* Internal measuring control is not part of the mobile test. */
-#test{display:none!important}

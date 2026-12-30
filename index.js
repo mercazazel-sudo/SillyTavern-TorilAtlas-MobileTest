@@ -16,7 +16,7 @@ function openAtlas(){
   modal=document.createElement('section');modal.id=ID+'-overlay';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Атлас Торила');
   const header=document.createElement('header');const title=document.createElement('span');title.textContent='Атлас Торила · тест';
   const close=document.createElement('button');close.type='button';close.className='menu_button';close.setAttribute('aria-label','Закрыть Атлас');close.textContent='✕ Закрыть';close.addEventListener('click',closeAtlas);header.append(title,close);
-  const frame=document.createElement('iframe');frame.title='Атлас Торила и энциклопедия';frame.setAttribute('sandbox','allow-scripts');frame.src=new URL('./atlas/current.html',import.meta.url).href;modal.append(header,frame);document.body.append(modal);close.focus();
+  const frame=document.createElement('iframe');frame.title='Атлас Торила и энциклопедия';frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.src=new URL('./atlas/current.html?design=observatory',import.meta.url).href;modal.append(header,frame);document.body.append(modal);close.focus();
 }
 function init(){attachMenu();if(!document.getElementById(ID)){const observer=new MutationObserver(()=>{attachMenu();if(document.getElementById(ID))observer.disconnect()});observer.observe(document.body,{childList:true,subtree:true});}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();

@@ -1,0 +1,89 @@
+/* Will Design: one approved spatial architecture, five distinct internal visual grammars. */
+:root[data-atlas-design]:not([data-atlas-design=base]){--wd-ease:160ms ease;--wd-quiet:color-mix(in srgb,var(--mt-panel) 92%,var(--mt-ink));}
+:root[data-atlas-design]:not([data-atlas-design=base]) :is(button,input,select):focus-visible{outline:2px solid var(--mt-accent);outline-offset:3px;}
+:root[data-atlas-design]:not([data-atlas-design=base]) :is(.bookGrid button,.bookRow,button){transition:background-color var(--wd-ease),border-color var(--wd-ease),color var(--wd-ease);}
+:root[data-atlas-design]:not([data-atlas-design=base]) #bookBody .bookNav{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 0 16px;}
+:root[data-atlas-design]:not([data-atlas-design=base]) .bookGrid button{min-width:0;white-space:normal;overflow-wrap:normal;}
+:root[data-atlas-design]:not([data-atlas-design=base]) .bookRow{min-height:44px;}
+:root[data-atlas-design]:not([data-atlas-design=base]) #bookClose{min-width:40px;min-height:40px;}
+:root[data-atlas-design]:not([data-atlas-design=base]) #bookBody .real-lore-body{overflow-wrap:break-word;}
+:root[data-atlas-design]:not([data-atlas-design=base]) .bookRow.race-row img{object-fit:contain;}
+@media(prefers-reduced-motion:reduce){:root[data-atlas-design]:not([data-atlas-design=base]) :is(button,input,select){transition:none!important;}}
+/* 1: Folio: reader first, a continuous numbered contents page; no surrounding card grid. */
+:root[data-atlas-design=archive][data-map-theme]{--mt-ui:WDysabeauoffice,sans-serif;--mt-head:WDliterata,serif;--atlas-reading:WDliterata,serif;--atlas-ui-size:16px;--atlas-reading-size:17px;--atlas-leading:1.75;--atlas-h-size:31px;--atlas-section-gap:25px;--atlas-radius:0px;}
+:root[data-atlas-design=archive] #mapPane>header{border-bottom:1px solid var(--mt-line)}
+:root[data-atlas-design=archive] .bookBar{border-bottom:4px double var(--mt-line)!important;}
+:root[data-atlas-design=archive] .bookGrid{display:grid;grid-template-columns:1fr;counter-reset:folio;gap:0;}
+:root[data-atlas-design=archive] .bookGrid button{counter-increment:folio;display:grid;grid-template-columns:28px 26px 1fr;gap:10px;justify-items:start;text-align:left;padding:9px 5px!important;border:0!important;border-bottom:1px solid var(--mt-line)!important;min-height:44px;font-weight:550;}
+:root[data-atlas-design=archive] .bookGrid button::before{content:counter(folio,upper-roman);font:500 12px/1.2 WDliterata,serif;color:var(--mt-muted);text-align:left;}
+:root[data-atlas-design=archive] .bookGrid button .bookIcon{width:20px;height:20px;}
+:root[data-atlas-design=archive] .bookGrid button:hover{padding-left:9px!important;}
+:root[data-atlas-design=archive] .bookLine{font-family:WDliterata,serif!important;letter-spacing:.015em;font-size:13px;font-weight:400;}
+:root[data-atlas-design=archive] .bookSearch{min-height:44px;border-bottom:1px solid var(--mt-line)!important;}
+:root[data-atlas-design=archive] .bookSearch:focus-within{border-bottom:2px solid var(--mt-accent)!important;}
+:root[data-atlas-design=archive] #bookBody h3{line-height:1.18;font-weight:550;border-bottom:4px double var(--mt-line);}
+:root[data-atlas-design=archive] #bookBody .real-lore-body h2{font-family:WDliterata,serif;}
+:root[data-atlas-design=archive] .bookRow:not(.race-row){padding-block:14px;}
+:root[data-atlas-design=archive] #mapPane .primary{border-radius:0;border-bottom:3px solid var(--mt-accent);}
+:root[data-atlas-design=archive] #mapPane .worldFeature{border-radius:0;border-left:0;border-bottom:2px solid var(--mt-accent);font-weight:550;}
+:root[data-atlas-design=archive] #mapPane .tools{border-radius:0;}
+/* 2: Cartographer: grouped instrument keys; index rows are a ledger. */
+:root[data-atlas-design=observatory][data-map-theme]{--mt-ui:WDibmplexsans,sans-serif;--mt-head:WDoswald,sans-serif;--atlas-reading:WDibmplexsans,sans-serif;--atlas-reading-size:16px;--atlas-leading:1.62;--atlas-h-size:30px;--atlas-title-weight:500;--atlas-ui-size:14px;--atlas-radius:2px;--atlas-section-gap:15px;}
+:root[data-atlas-design=observatory] :is(#title,.bookBar h2){text-transform:uppercase;letter-spacing:.045em!important;}
+:root[data-atlas-design=observatory] .bookGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;counter-reset:chart;}
+:root[data-atlas-design=observatory] .bookGrid button{counter-increment:chart;position:relative;display:grid;grid-template-columns:23px 1fr;gap:7px;min-height:49px;align-items:center;text-align:left;padding:9px 12px 9px 7px!important;border-width:1px!important;border-radius:2px!important;}
+:root[data-atlas-design=observatory] .bookGrid button::after{content:counter(chart,decimal-leading-zero);position:absolute;right:4px;top:3px;font:9px/1 PlexMono,monospace;color:var(--mt-muted);}
+:root[data-atlas-design=observatory] .bookLine{font-family:PlexMono,monospace;font-size:11px;letter-spacing:.04em;}
+:root[data-atlas-design=observatory] .bookRow{background:var(--wd-quiet);border:0;border-left:2px solid var(--mt-line);margin:2px 0;padding:7px 10px;}
+:root[data-atlas-design=observatory] .bookRow:hover{border-left-color:var(--mt-accent);}
+:root[data-atlas-design=observatory] .bookRow small{font-family:PlexMono,monospace;font-size:10px;}
+:root[data-atlas-design=observatory] #mapPane .tools{display:flex;gap:0;border:1px solid var(--mt-line);padding:0;}
+:root[data-atlas-design=observatory] #mapPane .tools button{border:0;border-radius:0;border-right:1px solid var(--mt-line);}
+:root[data-atlas-design=observatory] #mapPane .tools button:last-child{border-right:0;}
+:root[data-atlas-design=observatory] #mapPane :is(.worldFeature,.tag,#pointer){font-family:WDibmplexsans,sans-serif;font-weight:550;border-radius:0;box-shadow:none;}
+:root[data-atlas-design=observatory] #bookBody .real-lore-body :is(h2,h3,h4){font-family:WDibmplexsans,sans-serif;font-weight:600;}
+/* 3: Travel notebook: a first prominent route plus six low-volume tabs, pages for reading. */
+:root[data-atlas-design=journal][data-map-theme]{--mt-ui:WDalegreyasans,sans-serif;--mt-head:WDvollkorn,serif;--atlas-reading:WDptserif,serif;--atlas-ui-size:17px;--atlas-reading-size:17px;--atlas-leading:1.72;--atlas-h-size:29px;--atlas-radius:7px;--atlas-section-gap:23px;}
+:root[data-atlas-design=journal] .bookGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;}
+:root[data-atlas-design=journal] .bookGrid button{min-height:45px;padding:8px 11px!important;display:flex;align-items:center;justify-content:flex-start;gap:10px;border:0!important;background:var(--wd-quiet);border-radius:4px 11px 11px 4px!important;border-left:3px solid var(--mt-line)!important;font-size:16px;}
+:root[data-atlas-design=journal] .bookGrid button:first-child{grid-column:1/-1;min-height:62px;background:var(--mt-soft);border-left:4px solid var(--mt-accent)!important;font:500 23px/1.15 WDvollkorn,serif;}
+:root[data-atlas-design=journal] .bookGrid button:first-child .bookIcon{width:32px;height:32px;}
+:root[data-atlas-design=journal] .bookGrid button:hover{border-left-color:var(--mt-accent)!important;background:var(--mt-soft);}
+:root[data-atlas-design=journal] .bookSearch{border-radius:2px 14px 14px 2px;background:var(--wd-quiet);}
+:root[data-atlas-design=journal] .bookRow{border-bottom:1px dashed var(--mt-line);padding-block:12px;}
+:root[data-atlas-design=journal] .bookLine{font-family:WDvollkorn,serif;font-size:13px;letter-spacing:0;text-transform:none;}
+:root[data-atlas-design=journal] #bookBody .real-intro{font-family:WDvollkorn,serif;font-size:19px;line-height:1.5;border-left:2px solid var(--mt-accent);padding-left:13px;}
+:root[data-atlas-design=journal] .lore-figure{border-bottom:1px dashed var(--mt-line);padding:9px;}
+:root[data-atlas-design=journal] #mapPane .worldFeature{border-radius:4px 12px 12px 4px;border-left:3px solid var(--mt-accent);}
+:root[data-atlas-design=journal] #mapPane .primary{border-radius:4px 14px 14px 4px;}
+/* 4: Cabinet: restrained archival seals, icons over short category titles; large illustrated entries remain rows. */
+:root[data-atlas-design=cabinet][data-map-theme]{--mt-ui:WDysabeauoffice,sans-serif;--mt-head:WDforum,serif;--atlas-reading:WDptserif,serif;--atlas-reading-size:16px;--atlas-leading:1.72;--atlas-h-size:35px;--atlas-ui-size:16px;--atlas-radius:9px;--atlas-section-gap:22px;}
+:root[data-atlas-design=cabinet] .bookBar{border-bottom:1px solid var(--mt-line)!important;}
+:root[data-atlas-design=cabinet] .bookGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+:root[data-atlas-design=cabinet] .bookGrid button{display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center;gap:6px;min-height:84px;border:1px solid var(--mt-line)!important;border-radius:13px 13px 4px 4px!important;padding:7px 4px!important;font:550 14px/1.1 WDysabeauoffice,sans-serif;}
+:root[data-atlas-design=cabinet] .bookGrid button .bookIcon{border:1px solid var(--mt-line);border-radius:50%;width:35px;height:35px;padding:6px;}
+:root[data-atlas-design=cabinet] .bookGrid button:nth-last-child(1){grid-column:1/-1;min-height:47px;flex-direction:row;border-radius:4px!important;}
+:root[data-atlas-design=cabinet] .bookLine{font:400 16px/1.2 WDforum,serif;text-transform:none;letter-spacing:.03em;}
+:root[data-atlas-design=cabinet] .bookLine:before{content:'◆';color:var(--mt-accent);font-size:10px;}
+:root[data-atlas-design=cabinet] #bookBody h3{font-weight:400;border-bottom:3px double var(--mt-line);padding-bottom:10px;}
+:root[data-atlas-design=cabinet] .bookRow.race-row img{border-radius:50%;border:1px solid var(--mt-line);}
+:root[data-atlas-design=cabinet] #mapPane .tools{border-radius:16px 16px 5px 5px;}
+:root[data-atlas-design=cabinet] #mapPane .worldFeature{border-radius:20px;font-weight:600;padding-inline:12px;}
+/* 5: Gazetteer: open directory, dense text-first navigation with a two-column inline index and soft glyphs. */
+:root[data-atlas-design=north][data-map-theme]{--mt-ui:WDmanrope,sans-serif;--mt-head:WDtenorsans,sans-serif;--atlas-reading:WDonest,sans-serif;--atlas-ui-size:14px;--atlas-reading-size:16px;--atlas-leading:1.7;--atlas-h-size:28px;--atlas-radius:3px;--atlas-section-gap:18px;}
+:root[data-atlas-design=north] .bookGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 15px;}
+:root[data-atlas-design=north] .bookGrid button{display:flex;gap:8px;justify-content:flex-start;align-items:center;background:transparent!important;min-height:46px;padding:7px 0!important;border:0!important;border-bottom:1px solid var(--mt-line)!important;border-radius:0!important;font-weight:600;}
+:root[data-atlas-design=north] .bookGrid button:hover{background:var(--mt-soft)!important;}
+:root[data-atlas-design=north] .bookGrid button .bookIcon{width:20px;height:20px;opacity:.85;}
+:root[data-atlas-design=north] .bookSearch{border-radius:23px;background:var(--wd-quiet);min-height:44px;border:1px solid var(--mt-line);}
+:root[data-atlas-design=north] .bookLine{color:var(--mt-muted);text-transform:uppercase;letter-spacing:.06em;font-weight:650;font-size:10px;}
+:root[data-atlas-design=north] #bookBody h3{font-family:WDtenorsans,sans-serif;letter-spacing:-.03em;}
+:root[data-atlas-design=north] #bookBody .real-lore-body :is(h2,h3,h4){font-family:WDmanrope,sans-serif;font-weight:650;}
+:root[data-atlas-design=north] .bookRow{padding:10px 0;min-height:48px;}
+:root[data-atlas-design=north] .bookRow:hover{background:var(--wd-quiet);}
+:root[data-atlas-design=north] #mapPane .tools{background:var(--mt-panel);border-radius:24px;padding:2px;gap:0;}
+:root[data-atlas-design=north] #mapPane .tools button{border:0;border-radius:22px;min-width:42px;}
+:root[data-atlas-design=north] #mapPane .worldFeature{border-radius:20px;box-shadow:none;padding-inline:12px;}
+:root[data-atlas-design=north] #mapPane .primary{border-radius:24px;}
+/* Narrow screens: no reduction to the already approved globe; targets 44 px where practical. */
+@media(max-width:600px){:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane #title{font-size:clamp(20px,5.4vw,25px)}:root[data-atlas-design]:not([data-atlas-design=base]) #bookBody h3{font-size:clamp(25px,7vw,34px)}:root[data-atlas-design]:not([data-atlas-design=base]) .bookGrid button{min-width:0;overflow-wrap:normal}:root[data-atlas-design=archive] .bookGrid button{min-height:42px}:root[data-atlas-design=cabinet] .bookGrid button{min-height:78px}:root[data-atlas-design=cabinet] .bookGrid button .bookIcon{width:31px;height:31px}:root[data-atlas-design=north] #mapPane .tools button{min-width:36px}}

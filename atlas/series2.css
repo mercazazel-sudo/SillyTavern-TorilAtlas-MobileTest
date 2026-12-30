@@ -1,0 +1,100 @@
+/* Series 2: visibly different map controls, one original map engine. */
+#atlasHeadDock,#atlasHeadRoute,#atlasFootDock,#atlasFootRoute,#atlasFootFilter{display:flex;align-items:center;gap:6px;min-width:0}
+:is(#atlasHeadDock,#atlasHeadRoute,#atlasFootDock,#atlasFootRoute,#atlasFootFilter)[hidden],:is(#atlasHeadDock,#atlasHeadRoute,#atlasFootDock,#atlasFootRoute,#atlasFootFilter):empty{display:none!important}
+:is(#atlasHeadDock,#atlasHeadRoute,#atlasFootDock,#atlasFootRoute,#atlasFootFilter):not(:has(> :not([hidden]))){display:none!important}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane>footer{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-height:54px;padding:8px 14px;border:0;border-top:1px solid var(--mt-line);background:var(--mt-panel)}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane #go{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.22;font-size:15px;min-height:44px;font-weight:600;}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane #density{min-width:0;max-width:100%;width:auto;min-height:40px;font-size:13px;font-weight:500;}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane #counter{min-width:0;font:11px/1.1 var(--mt-ui);white-space:nowrap;}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane :is(#atlasFootDock,#atlasHeadDock) .tools{position:static;inset:auto;box-shadow:none;padding:0;gap:0;}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane :is(#atlasHeadRoute,#atlasFootRoute){flex:none;}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane #atlasFootFilter{min-width:0;}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane :is(#atlasFootDock,#atlasHeadDock) button{min-height:42px;width:auto;}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane :is(#atlasFootDock,#atlasHeadDock) .tools button{min-width:36px;width:40px;}
+/* 1 — Route ribbon: chosen destination reads like the beginning of a journey, filter is a quiet secondary control. */
+:root[data-atlas-design=archive] #mapPane>footer{justify-content:space-between;border-top:4px double var(--mt-line);}
+:root[data-atlas-design=archive] #mapPane #atlasFootRoute{order:-2;margin-right:auto;}
+:root[data-atlas-design=archive] #mapPane #go{font:500 19px/1.15 WDliterata,serif;background:transparent!important;color:var(--mt-accent)!important;border:0!important;border-bottom:1px solid var(--mt-accent)!important;border-radius:0!important;min-height:40px;padding:5px 5px 5px 28px;position:relative;}
+:root[data-atlas-design=archive] #mapPane #go::before{content:'';position:absolute;left:4px;top:50%;width:13px;height:13px;border:1px solid currentColor;border-radius:50% 50% 50% 0;transform:translateY(-65%) rotate(-45deg);}
+:root[data-atlas-design=archive] #mapPane #density{background:transparent!important;border:0!important;border-bottom:1px solid var(--mt-line)!important;border-radius:0!important;padding:0 6px;}
+:root[data-atlas-design=archive] #mapPane #counter{color:var(--mt-muted);}
+:root[data-atlas-design=archive] #stage>.tools{left:auto;right:13px;bottom:15px;flex-direction:column;border:0;border-left:1px solid var(--mt-line);background:var(--mt-panel);border-radius:0;padding:0;gap:0;}
+:root[data-atlas-design=archive] #stage>.tools button{width:37px;min-height:37px;border:0;border-bottom:1px solid var(--mt-line);}
+:root[data-atlas-design=archive] #stage>.tools button:last-child{border-bottom:0;}
+:root[data-atlas-design=archive] #mapPane #test{background:transparent;border:0;border-bottom:1px solid var(--mt-line);}
+/* 2 — Survey desk: all instruments collected into one dock; no floating clusters on the globe. */
+:root[data-atlas-design=observatory] #mapPane>footer{justify-content:flex-start;background:var(--mt-quiet,var(--mt-panel));box-shadow:inset 0 1px var(--mt-line);}
+:root[data-atlas-design=observatory] #atlasFootDock{order:-1;padding:2px 6px 2px 0;border-right:1px solid var(--mt-line);gap:4px;}
+:root[data-atlas-design=observatory] #atlasFootDock .tools{display:flex;border:0;}
+:root[data-atlas-design=observatory] #atlasFootDock .tools button{height:42px;border:1px solid var(--mt-line);border-right:0;border-radius:0;background:var(--mt-soft);}
+:root[data-atlas-design=observatory] #atlasFootDock .tools button:last-child{border-right:1px solid var(--mt-line);}
+:root[data-atlas-design=observatory] #atlasFootDock :is(#test,#info){border-radius:2px;border:1px solid var(--mt-line);background:var(--mt-panel);padding-inline:8px;}
+:root[data-atlas-design=observatory] #atlasFootRoute{margin-left:auto;}
+:root[data-atlas-design=observatory] #mapPane #go{background:var(--mt-accent)!important;color:var(--mt-on)!important;border:0;border-radius:0!important;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%);padding-inline:14px;}
+:root[data-atlas-design=observatory] #mapPane #density{border:1px solid var(--mt-line);background:var(--mt-panel);border-radius:0!important;}
+/* 3 — Place tab: destination moves beside the title, like a route tab. Footer becomes a working strip, never a duplicate CTA. */
+:root[data-atlas-design=journal] #mapPane>header{flex-wrap:wrap;gap:8px;}
+:root[data-atlas-design=journal] #atlasHeadRoute{order:6;flex:none;margin-left:10px;}
+:root[data-atlas-design=journal] #mapPane #go{background:var(--mt-soft)!important;color:var(--mt-ink)!important;border:0!important;border-left:4px solid var(--mt-accent)!important;border-radius:3px 14px 14px 3px!important;padding:8px 14px;font:500 17px/1.2 WDvollkorn,serif;}
+:root[data-atlas-design=journal] #mapPane>footer{justify-content:center;gap:14px;background:var(--mt-panel);}
+:root[data-atlas-design=journal] #atlasFootDock{order:-1;}
+:root[data-atlas-design=journal] #atlasFootDock .tools{border:0;background:transparent;gap:7px;}
+:root[data-atlas-design=journal] #atlasFootDock .tools button{border:1px solid var(--mt-line);border-radius:50%;background:var(--mt-soft);width:40px;}
+:root[data-atlas-design=journal] #mapPane #density{border:0;border-bottom:1px dashed var(--mt-line);border-radius:0!important;background:none;}
+:root[data-atlas-design=journal] #mapPane #counter{font-family:WDalegreyasans,sans-serif;}
+/* 4 — Compass: filter belongs in the map header; measurement/info below, zoom is a separated top-edge instrument. */
+:root[data-atlas-design=cabinet] #mapPane>header{flex-wrap:wrap;gap:8px;}
+:root[data-atlas-design=cabinet] #atlasHeadDock{margin-left:auto;order:5;gap:7px;}
+:root[data-atlas-design=cabinet] #mapPane #density{background:var(--mt-soft);border:1px solid var(--mt-line);border-radius:100px!important;padding:0 14px;}
+:root[data-atlas-design=cabinet] #stage>.tools{bottom:auto;top:11px;left:11px;right:auto;gap:0;background:var(--mt-panel);border:1px solid var(--mt-line);border-radius:4px 20px 20px 4px;box-shadow:none;padding:2px;}
+:root[data-atlas-design=cabinet] #stage>.tools button{border:0;border-radius:50%;width:38px;min-height:38px;}
+:root[data-atlas-design=cabinet] #atlasFootDock{order:-1;gap:9px;}
+:root[data-atlas-design=cabinet] #atlasFootDock :is(#test,#info){font-family:WDysabeauoffice,sans-serif;background:none;border:1px solid var(--mt-line);border-radius:24px;padding:0 13px;}
+:root[data-atlas-design=cabinet] #atlasFootRoute{margin-left:auto;}
+:root[data-atlas-design=cabinet] #mapPane #go{background:transparent!important;border:1px solid var(--mt-accent)!important;border-radius:100px!important;color:var(--mt-accent)!important;padding:9px 16px;font:500 19px/1 WDforum,serif;}
+/* 5 — Soft capsule dock: grouped primary/filter and separate round controls, balanced in one strip. */
+:root[data-atlas-design=north] #mapPane>footer{background:transparent;justify-content:center;gap:12px;border-top:0;padding:8px 12px 12px;}
+:root[data-atlas-design=north] #atlasFootDock{order:3;gap:0;background:var(--mt-panel);border:1px solid var(--mt-line);border-radius:100px;padding:3px;}
+:root[data-atlas-design=north] #atlasFootDock .tools{border:0;background:none;gap:0;}
+:root[data-atlas-design=north] #atlasFootDock .tools button{min-height:36px;height:36px;width:36px;border-radius:50%;border:0;}
+:root[data-atlas-design=north] #atlasFootDock .tools button:hover{background:var(--mt-soft);}
+:root[data-atlas-design=north] #atlasFootFilter{order:1;border:1px solid var(--mt-line);border-radius:100px;background:var(--mt-panel);padding:3px 8px;}
+:root[data-atlas-design=north] #mapPane #density{border:0;background:none;border-radius:100px;font-size:13px;}
+:root[data-atlas-design=north] #atlasFootRoute{order:2;}
+:root[data-atlas-design=north] #mapPane #go{color:var(--mt-on)!important;background:var(--mt-accent)!important;border:0;border-radius:100px!important;padding:0 17px;}
+:root[data-atlas-design=north] #mapPane :is(#test,#info){border-radius:50%;}
+/* Encyclopedia choices now have independent button systems rather than one card kit. */
+:root[data-atlas-design=archive] .bookGrid button{border-bottom:1px solid var(--mt-line)!important;}
+:root[data-atlas-design=observatory] .bookGrid button{border:1px solid var(--mt-line)!important;box-shadow:inset 0 -3px var(--mt-line);}
+:root[data-atlas-design=journal] .bookGrid button{border-radius:0 18px 18px 0!important;}
+:root[data-atlas-design=cabinet] .bookGrid button{border-radius:25px 25px 5px 5px!important;}
+:root[data-atlas-design=north] .bookGrid button{border-radius:0!important;}
+/* Mobile map remains full-size, extra navigation rows grow naturally instead of eating stage height. */
+@media(max-width:900px){
+ :root[data-atlas-design]:not([data-atlas-design=base]) #mapPane{height:auto;min-height:0;}
+ :root[data-atlas-design]:not([data-atlas-design=base]) #stage{flex:none;height:max(433px,calc(100vw + 48px));}
+ :root[data-atlas-design]:not([data-atlas-design=base]) #mapPane>footer{min-height:56px;padding:8px 10px;gap:7px;}
+ :root[data-atlas-design]:not([data-atlas-design=base]) #mapPane #counter{display:none!important;}
+ :root[data-atlas-design]:not([data-atlas-design=base]) #mapPane #go{min-width:0;max-width:100%;}
+ :root[data-atlas-design=archive] #atlasFootRoute{max-width:60%;}
+ :root[data-atlas-design=archive] #atlasFootFilter{margin-left:auto;max-width:40%;}
+ :root[data-atlas-design=archive] #stage>.tools{right:5px;bottom:5px;flex-direction:row;border-left:0;border-top:1px solid var(--mt-line);}
+ :root[data-atlas-design=archive] #stage>.tools button{border-bottom:0;border-right:1px solid var(--mt-line);}
+ :root[data-atlas-design=observatory] #atlasFootDock{order:4;flex:0 0 100%;justify-content:center;padding:5px 0 0;border:0;border-top:1px solid var(--mt-line);}
+ :root[data-atlas-design=observatory] #atlasFootFilter{order:1;max-width:48%;}
+ :root[data-atlas-design=observatory] #atlasFootRoute{order:2;max-width:52%;margin-left:auto;}
+ :root[data-atlas-design=journal] #atlasHeadRoute{order:8;flex:0 0 100%;margin:0;}
+ :root[data-atlas-design=journal] #atlasHeadRoute #go{width:100%;text-align:left;}
+ :root[data-atlas-design=journal] #atlasFootDock{gap:4px;}
+ :root[data-atlas-design=cabinet] #atlasHeadDock{flex:0 0 100%;justify-content:flex-start;margin:0;}
+ :root[data-atlas-design=cabinet] #atlasHeadDock #density{min-height:36px;}
+ :root[data-atlas-design=cabinet] #stage>.tools{top:6px;left:5px;}
+ :root[data-atlas-design=cabinet] #atlasFootRoute{max-width:57%;}
+ :root[data-atlas-design=cabinet] #atlasFootDock{max-width:43%;gap:5px;}
+ :root[data-atlas-design=cabinet] #atlasFootDock #test{padding:0 9px;}
+ :root[data-atlas-design=north] #atlasFootRoute{max-width:58%;}
+ :root[data-atlas-design=north] #atlasFootFilter{max-width:42%;}
+ :root[data-atlas-design=north] #atlasFootDock{order:3;flex:0 0 auto;margin:0 auto;}
+}
+/* Approved narrow header correction: destination on separate row, title retains width. */
+@media(max-width:900px){:root[data-atlas-design=journal] #mapPane #atlasHeadRoute{order:8;flex:0 0 100%;width:100%;margin:0}:root[data-atlas-design=journal] #mapPane #atlasHeadRoute #go{width:100%;text-align:left}:root[data-atlas-design=journal] #mapPane #titleBox{flex:1 1 100px;min-width:0}}

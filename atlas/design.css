@@ -1,0 +1,171 @@
+:root[data-map-theme="archive-dark"]{--mt-sky1:#303239;--mt-sky2:#15171c;--mt-panel:#202227;--mt-ink:#ece5d9;--mt-muted:#aaa69d;--mt-accent:#d5b987;--mt-line:#4b4b49;--mt-soft:#2e3036;--mt-on:#17191e;--mt-star:#b7b2a1;--mt-scheme:dark;--mt-ui:Golos,sans-serif;--mt-head:Literata,serif;--atlas-reading:Literata,serif;}
+:root[data-map-theme="archive-light"]{--mt-sky1:#e6e1d7;--mt-sky2:#c8c8c5;--mt-panel:#f7f3ec;--mt-ink:#262725;--mt-muted:#625f56;--mt-accent:#735225;--mt-line:#c5c0b5;--mt-soft:#eae4d7;--mt-on:#fff8eb;--mt-star:#9b8e77;--mt-scheme:light;--mt-ui:Golos,sans-serif;--mt-head:Literata,serif;--atlas-reading:Literata,serif;}
+:root[data-map-theme="observatory-dark"]{--mt-sky1:#243655;--mt-sky2:#111728;--mt-panel:#182234;--mt-ink:#e6edf9;--mt-muted:#a4b9d0;--mt-accent:#93c4ef;--mt-line:#3f5871;--mt-soft:#24354a;--mt-on:#101d2e;--mt-star:#b2c7dc;--mt-scheme:dark;--mt-ui:FiraCond,sans-serif;--mt-head:Geologica ,sans-serif;--atlas-reading:Golos,sans-serif;}
+:root[data-map-theme="observatory-light"]{--mt-sky1:#e4edf7;--mt-sky2:#bdcfe1;--mt-panel:#f5f8fc;--mt-ink:#152c43;--mt-muted:#526982;--mt-accent:#255b8d;--mt-line:#bacddd;--mt-soft:#e1eaf3;--mt-on:#ffffff;--mt-star:#849bb0;--mt-scheme:light;--mt-ui:FiraCond,sans-serif;--mt-head:Geologica ,sans-serif;--atlas-reading:Golos,sans-serif;}
+:root[data-map-theme="journal-dark"]{--mt-sky1:#453b2c;--mt-sky2:#221d17;--mt-panel:#30281f;--mt-ink:#f3e5ce;--mt-muted:#c1ab8f;--mt-accent:#dfb67c;--mt-line:#65533e;--mt-soft:#423527;--mt-on:#2c2217;--mt-star:#c0a682;--mt-scheme:dark;--mt-ui:AlegreyaSans,sans-serif;--mt-head:Brygada,serif;--atlas-reading:Brygada,serif;}
+:root[data-map-theme="journal-light"]{--mt-sky1:#f3e9d1;--mt-sky2:#dac5a6;--mt-panel:#faf1de;--mt-ink:#403225;--mt-muted:#735e49;--mt-accent:#81502c;--mt-line:#cdb89a;--mt-soft:#ebdabe;--mt-on:#fff8e9;--mt-star:#b79a72;--mt-scheme:light;--mt-ui:AlegreyaSans,sans-serif;--mt-head:Brygada,serif;--atlas-reading:Brygada,serif;}
+:root[data-map-theme="cabinet-dark"]{--mt-sky1:#453149;--mt-sky2:#201922;--mt-panel:#2d222b;--mt-ink:#f4e4db;--mt-muted:#c0a9ba;--mt-accent:#e3b1a0;--mt-line:#654858;--mt-soft:#3d2c3b;--mt-on:#261c25;--mt-star:#cbb0b9;--mt-scheme:dark;--mt-ui:Commissioner,sans-serif;--mt-head:Forum,serif;--atlas-reading:Literata,serif;}
+:root[data-map-theme="cabinet-light"]{--mt-sky1:#f2e7e4;--mt-sky2:#dcc8d5;--mt-panel:#fcf5f2;--mt-ink:#462a3d;--mt-muted:#816675;--mt-accent:#8b4e60;--mt-line:#d7bbca;--mt-soft:#efdee5;--mt-on:#fff9fa;--mt-star:#b992a8;--mt-scheme:light;--mt-ui:Commissioner,sans-serif;--mt-head:Forum,serif;--atlas-reading:Literata,serif;}
+:root[data-map-theme="north-dark"]{--mt-sky1:#363a42;--mt-sky2:#1b2027;--mt-panel:#22272f;--mt-ink:#edf0f3;--mt-muted:#aab4bd;--mt-accent:#c7d4d8;--mt-line:#47515c;--mt-soft:#34404a;--mt-on:#192128;--mt-star:#9eabb7;--mt-scheme:dark;--mt-ui:Onest,sans-serif;--mt-head:Onest ,sans-serif;--atlas-reading:Onest,sans-serif;}
+:root[data-map-theme="north-light"]{--mt-sky1:#e9edf0;--mt-sky2:#ccd7dd;--mt-panel:#fbfcfd;--mt-ink:#22313c;--mt-muted:#62727b;--mt-accent:#325d74;--mt-line:#c6d0d6;--mt-soft:#e8eef3;--mt-on:#ffffff;--mt-star:#99a8af;--mt-scheme:light;--mt-ui:Onest,sans-serif;--mt-head:Onest ,sans-serif;--atlas-reading:Onest,sans-serif;}
+/* Comparison chrome: intentionally neutral, outside the actual application. */
+#designRail {display:flex;align-items:center;gap:14px;padding:7px 12px;min-width:0;background:#191c22;border-bottom:1px solid #41464f;color:#dee1e5;font:13px/1.2 Golos,Arial,sans-serif;z-index:5}
+#designRail .comparisonBrand{white-space:nowrap;letter-spacing:.03em;flex:none}
+#designRail .comparisonBrand strong{color:#d8b67e;font-size:12px;letter-spacing:.15em}
+#designRail .comparisonBrand span{color:#a6aeb8;font-size:11px}
+#designRail .designChoices{display:flex;gap:3px;flex:1}
+#designRail :is(button,select){min-height:36px;font:inherit;color:#cbd1d7;background:#23272e;border:1px solid transparent;border-radius:5px;padding:0 10px;white-space:nowrap;letter-spacing:0}
+#designRail button[aria-pressed=true]{color:#fff3dc;background:#55462e;border-color:#967950}
+#designRail button:hover,#designRail button:focus-visible,#designRail select:focus-visible{color:#fff;border-color:#b9c3cf;background:#303742}
+#designRail #appearanceSwitch{min-width:38px;font-size:21px;padding:0 8px;color:#dfc694;border:1px solid #6b6256}
+#designRail .mobileChoices{display:none;min-width:0;flex:1}
+#designRail select{width:100%;border:1px solid #6b6256;text-overflow:ellipsis}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:901px){
+  body{display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-rows:auto minmax(0,1fr)}
+  #designRail{grid-column:1/-1}
+  #mapPane{grid-column:1;min-height:0}
+  #codex{grid-column:2}
+}
+@media(max-width:1100px){
+  #designRail .designChoices{display:none}
+  #designRail .mobileChoices{display:block}
+}
+@media(max-width:900px){
+  #designRail{position:relative;flex:none;gap:8px;padding:7px 10px}
+  #designRail .comparisonBrand span{display:none}
+}
+@media(max-width:360px){#designRail .comparisonBrand{display:none}}
+
+/* Shared palette wiring for the five design passes. The globe, rim and its geometry are intentionally untouched. */
+:root[data-atlas-design]:not([data-atlas-design=base]){
+ --gold:var(--mt-accent);--paper:var(--mt-ink);--edge:var(--mt-line);--hair:var(--mt-line);--dark:var(--mt-panel);color-scheme:var(--mt-scheme);
+ --atlas-radius:5px;--atlas-grid-gap:7px;--atlas-row-pad:10px 4px;--atlas-section-gap:22px;--atlas-h-size:27px;--atlas-title-weight:500;--atlas-ui-size:15px;--atlas-reading-size:16px;--atlas-leading:1.6;
+}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane>header{box-shadow:none;background:var(--mt-panel);border-color:var(--mt-line)}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane>footer{box-shadow:none}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane :is(button,select),:root[data-atlas-design]:not([data-atlas-design=base]) #codex :is(button,input){border-radius:var(--atlas-radius);font-family:var(--mt-ui);font-size:var(--atlas-ui-size)}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane .tools{border-radius:var(--atlas-radius);box-shadow:none}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane .tools button{font-size:23px}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane :is(#back,#info){font-size:21px}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane #title{font-family:var(--mt-head);font-weight:var(--atlas-title-weight);font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane .small{font-size:10px}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane .primary{font-weight:600;letter-spacing:.015em}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane :is(.worldFeature,.tag,#pointer){font-size:clamp(12px,1.05vw,15px);border-radius:var(--atlas-radius);line-height:1.15;letter-spacing:0}
+:root[data-atlas-design]:not([data-atlas-design=base]) #mapPane #hint{border-radius:var(--atlas-radius);font-size:13px}
+:root[data-atlas-design]:not([data-atlas-design=base]) #codex{background:var(--mt-panel);color:var(--mt-ink);border-color:var(--mt-line);box-shadow:none}
+:root[data-atlas-design]:not([data-atlas-design=base]) .bookBar{background:var(--mt-panel);border-color:var(--mt-line)}
+:root[data-atlas-design]:not([data-atlas-design=base]) .bookBar h2{color:var(--mt-ink);font-family:var(--mt-head);font-weight:var(--atlas-title-weight);font-size:clamp(23px,2.2vw,29px);letter-spacing:-.035em}
+:root[data-atlas-design]:not([data-atlas-design=base]) #bookClose{background:none;color:var(--mt-muted);border-color:transparent;font:23px/1 var(--mt-ui)}
+:root[data-atlas-design]:not([data-atlas-design=base]) #bookClose:hover{background:var(--mt-soft);border-color:var(--mt-line);color:var(--mt-ink)}
+:root[data-atlas-design]:not([data-atlas-design=base]) .bookSearch{border-color:var(--mt-line);background:var(--mt-soft);border-radius:var(--atlas-radius);margin-top:16px}
+:root[data-atlas-design]:not([data-atlas-design=base]) .bookSearch:focus-within{border-color:var(--mt-accent)}
+:root[data-atlas-design]:not([data-atlas-design=base]) #bookQuery{font-family:var(--mt-ui);font-size:15px;color:var(--mt-ink)}
+:root[data-atlas-design]:not([data-atlas-design=base]) #bookQuery::placeholder{color:var(--mt-muted)}
+:root[data-atlas-design]:not([data-atlas-design=base]) .bookLine{font:600 10px/1.3 var(--mt-ui);color:var(--mt-muted);letter-spacing:.13em;margin:var(--atlas-section-gap) 0 11px}
+:root[data-atlas-design]:not([data-atlas-design=base]) .bookLine:after{background:var(--mt-line)}
+:root[data-atlas-design]:not([data-atlas-design=base]) .bookGrid{gap:var(--atlas-grid-gap)}
+:root[data-atlas-design]:not([data-atlas-design=base]) .bookGrid button{border-color:var(--mt-line);background:var(--mt-panel);min-height:50px;text-shadow:none}
+:root[data-atlas-design]:not([data-atlas-design=base]) :is(.bookGrid button,.bookRow):hover{background:var(--mt-soft);border-color:var(--mt-accent);color:var(--mt-ink)}
+:root[data-atlas-design]:not([data-atlas-design=base]) .bookRow{border:0;border-bottom:1px solid var(--mt-line);border-radius:0;background:transparent;padding:var(--atlas-row-pad);min-height:56px;font-weight:450;line-height:1.35}
+:root[data-atlas-design]:not([data-atlas-design=base]) .bookRow:after{color:var(--mt-accent)}
+:root[data-atlas-design]:not([data-atlas-design=base]) :is(.bookType,.bookRow small){font:12px/1.4 var(--mt-ui);color:var(--mt-muted);letter-spacing:0}
+:root[data-atlas-design]:not([data-atlas-design=base]) #bookBody .bookBack{font:500 13px/1.4 var(--mt-ui);color:var(--mt-accent);text-transform:none;background:none;border-color:transparent}
+:root[data-atlas-design]:not([data-atlas-design=base]) #bookBody h3{font:var(--atlas-title-weight) var(--atlas-h-size)/1.16 var(--mt-head);letter-spacing:-.03em;color:var(--mt-ink)}
+:root[data-atlas-design]:not([data-atlas-design=base]) #bookBody :is(p,.real-intro,.real-lore-body){font-family:var(--atlas-reading);font-size:var(--atlas-reading-size);line-height:var(--atlas-leading);color:var(--mt-ink)}
+:root[data-atlas-design]:not([data-atlas-design=base]) #bookBody .real-lore-body :is(h2,h3,h4){color:var(--mt-accent);font:500 21px/1.26 var(--mt-head);letter-spacing:-.025em}
+:root[data-atlas-design]:not([data-atlas-design=base]) #bookBody :is(.bookActions button,.bookMore){font-weight:550;min-height:44px}
+:root[data-atlas-design]:not([data-atlas-design=base]) .lore-figure{border-bottom:1px solid var(--mt-line);padding-bottom:10px}
+:root[data-atlas-design]:not([data-atlas-design=base]) .lore-figure img{border-radius:var(--atlas-radius)}
+:root[data-atlas-design]:not([data-atlas-design=base]) .lore-figure figcaption{font:12px/1.45 var(--mt-ui);color:var(--mt-muted);opacity:1}
+:root[data-atlas-design]:not([data-atlas-design=base]) #bookBody .race-row{min-height:60px}
+:root[data-atlas-design]:not([data-atlas-design=base]) #bookBody .race-row img{background:var(--mt-soft);border-radius:var(--atlas-radius)}
+:root[data-atlas-design]:not([data-atlas-design=base]) #rose :is(path,circle)[fill]{fill:var(--mt-accent)}
+:root[data-atlas-design]:not([data-atlas-design=base]) #rose :is(path,circle)[fill="#142627"]{fill:var(--mt-panel)}
+@media(max-width:900px){
+ :root[data-atlas-design]:not([data-atlas-design=base]) #codex:not([hidden]){border-left:0;border-top:1px solid var(--mt-line)}
+}
+@media(max-width:600px){
+ :root[data-atlas-design]:not([data-atlas-design=base]) #mapPane #title{font-size:clamp(19px,5.1vw,22px)}
+ :root[data-atlas-design]:not([data-atlas-design=base]) #mapPane #go{font-size:14px}
+ :root[data-atlas-design]:not([data-atlas-design=base]) .bookGrid button{font-size:14px;gap:8px;padding:0 9px;min-width:0;overflow-wrap:anywhere}
+ :root[data-atlas-design]:not([data-atlas-design=base]) .bookGrid svg{width:22px;height:22px}
+ :root[data-atlas-design]:not([data-atlas-design=base]) #mapPane :is(.worldFeature,.tag,#pointer){font-size:12px}
+}
+
+/* 01 / Архив — sparse typographic manuscript. */
+:root[data-atlas-design=archive]{--atlas-radius:1px;--atlas-h-size:31px;--atlas-title-weight:500;--atlas-ui-size:14px;--atlas-reading-size:16px;--atlas-leading:1.76;--atlas-row-pad:12px 0;--atlas-grid-gap:0px;--atlas-section-gap:28px}
+:root[data-atlas-design=archive] #mapPane>header{border-bottom:1px solid var(--mt-accent)}
+:root[data-atlas-design=archive] #codex .bookBar{border-bottom:3px double var(--mt-line)}
+:root[data-atlas-design=archive] .bookGrid button{border:0;border-bottom:1px solid var(--mt-line);border-radius:0!important;padding:0 10px 0 0;background:none}
+:root[data-atlas-design=archive] .bookGrid button:nth-child(odd){border-right:1px solid var(--mt-line)}
+:root[data-atlas-design=archive] .bookGrid button:nth-child(even){padding-left:12px}
+:root[data-atlas-design=archive] .bookSearch{border:0;border-bottom:1px solid var(--mt-accent);background:transparent;padding:0 0 1px}
+:root[data-atlas-design=archive] .bookLine{font-family:Literata,serif;font-size:12px;letter-spacing:.05em;text-transform:none;color:var(--mt-accent)}
+:root[data-atlas-design=archive] #bookBody h3{padding-bottom:12px;border-bottom:3px double var(--mt-line)}
+:root[data-atlas-design=archive] .bookRow .bookIcon{width:18px;height:18px;color:var(--mt-muted)}
+:root[data-atlas-design=archive] #mapPane .worldFeature{border-left:3px solid var(--mt-accent)}
+:root[data-atlas-design=archive] #mapPane .tools button{border-width:0 1px 0 0}
+:root[data-atlas-design=archive] #mapPane .tools button:last-child{border:0}
+
+/* 02 / Обсерватория — scientific atlas, legible instrument controls, small technical marks. */
+:root[data-atlas-design=observatory]{--atlas-radius:3px;--atlas-ui-size:16px;--atlas-h-size:28px;--atlas-title-weight:550;--atlas-reading-size:15px;--atlas-leading:1.65;--atlas-grid-gap:6px;--atlas-row-pad:9px 5px}
+:root[data-atlas-design=observatory] #mapPane .small,:root[data-atlas-design=observatory] #counter,:root[data-atlas-design=observatory] .bookType{font-family:PlexMono,monospace!important;font-size:11px;letter-spacing:.045em}
+:root[data-atlas-design=observatory] .bookBar:before{content:'';width:4px;height:27px;background:var(--mt-accent);flex:none}
+:root[data-atlas-design=observatory] .bookGrid button{border-left-width:3px}
+:root[data-atlas-design=observatory] .bookGrid button .bookIcon{width:23px;height:23px;stroke-width:1.6}
+:root[data-atlas-design=observatory] .bookLine{font-family:PlexMono,monospace;font-size:10px;letter-spacing:.04em}
+:root[data-atlas-design=observatory] .bookLine:before{content:'+';color:var(--mt-accent);font-size:15px}
+:root[data-atlas-design=observatory] #bookBody h3{border-left:3px solid var(--mt-accent);padding-left:11px}
+:root[data-atlas-design=observatory] #mapPane .tools{padding:3px;gap:3px}
+:root[data-atlas-design=observatory] #mapPane :is(.worldFeature,#pointer){border-left:3px solid var(--mt-accent)}
+:root[data-atlas-design=observatory] #mapPane .primary{font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+
+/* 03 / Полевой журнал — illustrated book with warm paper edges and bound page rows. */
+:root[data-atlas-design=journal]{--atlas-radius:8px;--atlas-ui-size:16px;--atlas-h-size:31px;--atlas-title-weight:500;--atlas-reading-size:16px;--atlas-leading:1.62;--atlas-grid-gap:8px;--atlas-row-pad:11px 8px}
+:root[data-atlas-design=journal] #codex{background:linear-gradient(90deg,color-mix(in srgb,var(--mt-panel) 84%,#000) 0,var(--mt-panel) 12px)}
+:root[data-atlas-design=journal][data-atlas-scheme=light] #codex{background:linear-gradient(90deg,var(--mt-soft) 0,var(--mt-panel) 12px)}
+:root[data-atlas-design=journal] #codex .bookBar{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--mt-accent) 20%,transparent)}
+:root[data-atlas-design=journal] .bookGrid button{background:var(--mt-soft);border-radius:8px 8px 3px 3px!important;border-bottom:2px solid var(--mt-accent);font-weight:550}
+:root[data-atlas-design=journal] .bookLine{font-size:11px;font-weight:700;letter-spacing:.09em;color:var(--mt-accent)}
+:root[data-atlas-design=journal] .bookRow{border-bottom-style:dashed}
+:root[data-atlas-design=journal] #bookBody h3{font-weight:600;font-style:normal}
+:root[data-atlas-design=journal] #mapPane>header,:root[data-atlas-design=journal] #mapPane>footer{border-color:var(--mt-line)}
+:root[data-atlas-design=journal] #mapPane :is(.worldFeature,#pointer,.tag){border-radius:6px 6px 2px 2px}
+:root[data-atlas-design=journal] #mapPane .tools{border-radius:10px;padding:4px}
+
+/* 04 / Палата карт — formal, restrained heraldic details. */
+:root[data-atlas-design=cabinet]{--atlas-radius:5px;--atlas-ui-size:14px;--atlas-h-size:35px;--atlas-title-weight:400;--atlas-reading-size:16px;--atlas-leading:1.67;--atlas-grid-gap:8px;--atlas-row-pad:12px 6px}
+:root[data-atlas-design=cabinet] #mapPane #title{font-size:32px;letter-spacing:.01em}
+:root[data-atlas-design=cabinet] .bookBar h2{font-size:30px;letter-spacing:.01em}
+:root[data-atlas-design=cabinet] .bookBar{border-bottom:3px double var(--mt-accent)}
+:root[data-atlas-design=cabinet] .bookSearch{background:transparent;border-radius:999px}
+:root[data-atlas-design=cabinet] .bookGrid button{border-radius:4px!important;outline:1px solid color-mix(in srgb,var(--mt-accent) 23%,transparent);outline-offset:-4px;padding:0 9px;font-weight:450}
+:root[data-atlas-design=cabinet] .bookGrid button .bookIcon{stroke-width:1.1}
+:root[data-atlas-design=cabinet] .bookLine{justify-content:center;text-align:center;letter-spacing:.16em;color:var(--mt-accent)}
+:root[data-atlas-design=cabinet] .bookLine:before{content:'';height:1px;flex:1;background:var(--mt-line)}
+:root[data-atlas-design=cabinet] #bookBody h3{padding-bottom:8px;border-bottom:1px solid var(--mt-accent);letter-spacing:0}
+:root[data-atlas-design=cabinet] .bookRow{font-weight:400}
+:root[data-atlas-design=cabinet] #mapPane .worldFeature{box-shadow:0 2px 7px #0004,inset 0 0 0 2px var(--mt-panel);border-radius:2px}
+:root[data-atlas-design=cabinet] #mapPane .primary{font:400 18px Forum,serif!important;letter-spacing:.05em}
+
+/* 05 / Северный лист — modern editorial layout; grouped controls and generous readable UI. */
+:root[data-atlas-design=north]{--atlas-radius:12px;--atlas-ui-size:14px;--atlas-h-size:26px;--atlas-title-weight:650;--atlas-reading-size:15.5px;--atlas-leading:1.7;--atlas-grid-gap:8px;--atlas-row-pad:12px 8px;--atlas-section-gap:26px}
+:root[data-atlas-design=north] #mapPane>header{border-bottom:0}
+:root[data-atlas-design=north] #mapPane .small{font-size:10px;letter-spacing:.07em;text-transform:none}
+:root[data-atlas-design=north] .bookBar{border-bottom:0}
+:root[data-atlas-design=north] .bookSearch{margin-top:5px;border-color:transparent;background:var(--mt-soft)}
+:root[data-atlas-design=north] .bookGrid button{border-color:transparent;background:var(--mt-soft);min-height:54px;font-weight:550}
+:root[data-atlas-design=north] .bookLine{font-size:11px;text-transform:none;letter-spacing:.025em;font-weight:600}
+:root[data-atlas-design=north] .bookLine:after{display:none}
+:root[data-atlas-design=north] .bookRow{border-bottom:1px solid var(--mt-line);border-radius:9px!important}
+:root[data-atlas-design=north] #bookBody .bookNav button{background:var(--mt-soft);padding:0 10px;border-radius:999px}
+:root[data-atlas-design=north] #mapPane .worldFeature{border-radius:999px;padding-inline:12px}
+:root[data-atlas-design=north] #mapPane .tools{border-radius:999px;padding:4px;border:0}
+:root[data-atlas-design=north] #mapPane .tools button{border-radius:999px;border:0}
+@media(max-width:600px){
+ :root[data-atlas-design=cabinet] #mapPane #title{font-size:22px}
+ :root[data-atlas-design=cabinet] .bookBar h2{font-size:26px}
+ :root[data-atlas-design=cabinet] #mapPane .primary{font-size:16px!important}
+ :root[data-atlas-design=archive] .bookGrid button:nth-child(even){padding-left:8px}
+}

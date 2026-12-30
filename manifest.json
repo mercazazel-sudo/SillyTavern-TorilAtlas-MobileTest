@@ -4,7 +4,7 @@
   "js": "index.js",
   "css": "style.css",
   "author": "Azazel",
-  "version": "0.1.0-test",
+  "version": "0.2.0-test",
   "minimum_client_version": "1.19.0",
   "auto_update": false,
   "homePage": "https://github.com/mercazazel-sudo/SillyTavern-TorilAtlas-MobileTest"
