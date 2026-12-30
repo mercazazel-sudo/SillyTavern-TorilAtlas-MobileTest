@@ -680,7 +680,7 @@ body{display:flex;flex-direction:column}
 :root[data-atlas-design] #mapPane #shopLabels .tag{max-width:min(108px,28vw)}
 :root[data-atlas-design] #mapPane #shopLabels .tag:before,:root[data-atlas-design] #mapPane #shopLabels .tag:after,:root[data-atlas-design] #mapPane #labels .tag:before,:root[data-atlas-design] #mapPane #labels .tag:after{display:none!important}
 }
-</style><style id="mobile-frosted-building-tags">@media(max-width:760px){:root[data-atlas-design] #mapPane #shopLabels .tag{font-size:clamp(9px,2.25vw,10.5px)!important;font-weight:600!important;padding:2px 3px!important;line-height:1.04!important;border-radius:4px!important;border:1px solid rgba(246,242,231,.24)!important;background:rgba(39,37,34,.48)!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);color:#fffdf6!important;text-shadow:0 1px 2px #25211d;box-shadow:none!important}:root[data-atlas-design] #mapPane #shopLabels .tag.lit{background:rgba(44,40,33,.72)!important;border-color:rgba(244,229,199,.7)!important}}</style><style id="mobile-single-line-building-tags">@media(max-width:760px){:root[data-atlas-design] #mapPane #shopLabels .tag{white-space:nowrap!important;width:max-content!important;max-width:none!important;overflow-wrap:normal!important}}</style><style id="mobile-district-glass">@media(max-width:760px){:root[data-atlas-design] #mapPane #labels .tag{font-size:var(--district-tag-font,8.5px)!important;font-weight:600!important;white-space:nowrap!important;width:max-content!important;max-width:none!important;min-height:0!important;padding:2px 3px!important;line-height:1.04!important;border-radius:4px!important;border:1px solid rgba(246,242,231,.24)!important;background:rgba(39,37,34,.48)!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);color:#fffdf6!important;text-shadow:0 1px 2px #25211d;box-shadow:none!important}:root[data-atlas-design] #mapPane #labels .tag.lit{background:rgba(44,40,33,.72)!important;border-color:rgba(244,229,199,.7)!important}}</style></head>
+</style><style id="mobile-frosted-building-tags">@media(max-width:760px){:root[data-atlas-design] #mapPane #shopLabels .tag{font-size:clamp(9px,2.25vw,10.5px)!important;font-weight:600!important;padding:2px 3px!important;line-height:1.04!important;border-radius:4px!important;border:1px solid rgba(246,242,231,.24)!important;background:rgba(39,37,34,.48)!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);color:#fffdf6!important;text-shadow:0 1px 2px #25211d;box-shadow:none!important}:root[data-atlas-design] #mapPane #shopLabels .tag.lit{background:rgba(44,40,33,.72)!important;border-color:rgba(244,229,199,.7)!important}}</style><style id="mobile-single-line-building-tags">@media(max-width:760px){:root[data-atlas-design] #mapPane #shopLabels .tag{white-space:nowrap!important;width:max-content!important;max-width:none!important;overflow-wrap:normal!important}}</style><style id="mobile-district-glass">@media(max-width:760px){:root[data-atlas-design] #mapPane #labels .tag{font-size:var(--district-tag-font,8.5px)!important;font-weight:600!important;white-space:nowrap!important;width:max-content!important;max-width:none!important;min-height:0!important;padding:2px 3px!important;line-height:1.04!important;border-radius:4px!important;border:1px solid rgba(246,242,231,.24)!important;background:rgba(39,37,34,.48)!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);color:#fffdf6!important;text-shadow:0 1px 2px #25211d;box-shadow:none!important}:root[data-atlas-design] #mapPane #labels .tag.lit{background:rgba(44,40,33,.72)!important;border-color:rgba(244,229,199,.7)!important}}</style><style id="map-relative-building-labels">:root[data-atlas-design] #mapPane #shopLabels .tag{font-size:var(--building-tag-font,14px)!important;white-space:nowrap!important;width:max-content!important;max-width:none!important;overflow-wrap:normal!important}</style><style id="featured-glass-labels">:root[data-atlas-design] #mapPane #featurePins .worldFeature{font-weight:600!important;white-space:nowrap!important;min-height:0!important;padding:4px 7px!important;line-height:1.12!important;border-radius:4px!important;border:1px solid rgba(246,242,231,.24)!important;background:rgba(39,37,34,.48)!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);color:#fffdf6!important;text-shadow:0 1px 2px #25211d;box-shadow:none!important}:root[data-atlas-design] #mapPane #featurePins .worldFeature:after{background:rgba(39,37,34,.65)!important;border:1px solid rgba(246,242,231,.35)!important;box-shadow:none!important;width:6px;height:6px;bottom:-4px}:root[data-atlas-design] #mapPane #featurePins .worldFeature.below:after{bottom:auto;top:-4px}:root[data-atlas-design] #mapPane #featurePins .worldFeature:is(.selected,:hover,:focus-visible){background:rgba(44,40,33,.72)!important;border-color:rgba(244,229,199,.7)!important;color:#fffdf6!important}@media(max-width:760px){:root[data-atlas-design] #mapPane #featurePins .worldFeature{font-size:clamp(10px,2.4vw,12px)!important;padding:3px 4px!important}}</style></head>
 
 <body><nav id="designRail" aria-label="Сравнить оформление Атласа">
 
@@ -1662,72 +1662,36 @@ function showShops(on){
 
 }
 
-function positionMobileShops(){
- const spec=laneSpec(),north=spec.list===northDestinations;
- const shortNames={'trollskull-manor':'Троллий Череп','book-wyrms-treasure':'Книжный змей','tigers-eye':'Глаз тигра','corellons-crown':'Корона Кореллона','steam-and-steel':'Пар и сталь','bent-nail':'Кривой гвоздь'};
+// Layout is map-relative and independent of theme or device. The approved desktop positions use
+// authored anchor coordinates and a gap of 3.2% of the current rendered map width.
+function positionShops(){
+ if(shopLabels.hidden)return;
+ const spec=laneSpec(),north=spec.list===northDestinations,mobile=W<=760;
+ const gap=mw*.032;
+ shopLabels.style.setProperty('--building-tag-font',clamp(mw*.0175,8,21)+'px');
+ const compact={'trollskull-manor':'Троллий Череп','book-wyrms-treasure':'Книжный змей'};
  const taken=[];
  for(const p of destinations){
-  const b=p.tag,[ax,ay]=p.anchor;
-  const poly=String(p.points||'').trim().split(/\s+/).map(v=>v.split(',').map(Number)).filter(v=>v.length===2&&Number.isFinite(v[0])&&Number.isFinite(v[1])).map(([x,y])=>[ox+mw*x/spec.width,oy+mh*y/spec.height]);
-  const xs=poly.map(v=>v[0]),ys=poly.map(v=>v[1]),px=ox+mw*ax/spec.width,py=oy+mh*ay/spec.height;
-  const left=poly.length?Math.min(...xs):px-24,right=poly.length?Math.max(...xs):px+24,top=poly.length?Math.min(...ys):py-24,bottom=poly.length?Math.max(...ys):py+24;
-  b.hidden=right<0||left>W||bottom<0||top>H;if(b.hidden)continue;
-  b.textContent=(north&&shortNames[p.id])||p.name;b.title=p.name;b.setAttribute('aria-label',p.name);
-  b.style.maxWidth='none';
-  const w=b.offsetWidth/2+1,h=b.offsetHeight/2+1;
-  const preferred=clamp(bottom-h-3,top+h,H-h),centre=(left+right)/2;
-  function spans(y){let cross=[];for(let i=0;i<poly.length;i++){const a=poly[i],z=poly[(i+1)%poly.length];if((a[1]<=y&&z[1]>y)||(z[1]<=y&&a[1]>y))cross.push(a[0]+(y-a[1])*(z[0]-a[0])/(z[1]-a[1]))}cross.sort((a,b)=>a-b);let segments=[];for(let i=0;i+1<cross.length;i+=2)segments.push([cross[i],cross[i+1]]);return segments}
+  const tag=p.tag,[x,y,d=-1]=p.anchor;
+  const px=ox+mw*x/spec.width,py=oy+mh*y/spec.height;
+  tag.hidden=px<0||px>W||py<0||py>H;if(tag.hidden)continue;
+  tag.style.maxWidth='none';tag.textContent=p.name;tag.title=p.name;tag.setAttribute('aria-label',p.name);
+  if(mobile&&north&&compact[p.id]&&tag.offsetWidth>Math.min(W*.32,mw*.30))tag.textContent=compact[p.id];
+  const w=Math.min(W/2-2,tag.offsetWidth/2+3),h=tag.offsetHeight/2+2;
+  const cx=clamp(px,w,W-w),cy=clamp(py+d*gap,h,H-h);
+  const steps=[0,.012,.024,.04,.06].map(v=>v*mw);
   let best=null,score=Infinity;
-  for(let dy=0;dy<=Math.max(14,(bottom-top)*.34);dy+=3){const y=clamp(preferred-dy,h,H-h);for(const [l,r] of spans(y)){
-    const near=clamp((l+r)*.5+(r-l)*.08,w,W-w);for(const x of [near,clamp(centre,w,W-w)]){
-     if(taken.some(z=>Math.abs(x-z.x)<w+z.w&&Math.abs(y-z.y)<h+z.h))continue;
-     const over=Math.max(0,l-(x-w))+Math.max(0,x+w-r),cost=over*8+dy+Math.abs(x-centre)*.2;
-     if(cost<score){score=cost;best={x,y,w,h}}
-    }
-  }}
-  if(!best){const x=clamp(centre,w,W-w),y=clamp(preferred,h,H-h);if(taken.some(z=>Math.abs(x-z.x)<w+z.w&&Math.abs(y-z.y)<h+z.h)){b.hidden=true;continue}best={x,y,w,h}}
-  taken.push(best);b.style.left=best.x+'px';b.style.top=best.y+'px';
- }
-}
-function positionShops(){
- if(W<=760){if(!shopLabels.hidden)positionMobileShops();return}
- for(const p of destinations){if(p.tag){p.tag.style.maxWidth='';if(p.tag.textContent!==p.name)p.tag.textContent=p.name}}
-
- if(shopLabels.hidden)return
-
- const spec=laneSpec()
-
- const taken=[]
-
- for(const {tag,anchor:[x,y,d]} of destinations){
-
-  const px=ox+mw*x/spec.width,py=oy+mh*y/spec.height
-
-  tag.hidden=px<0||px>W||py<0||py>H
-
-  if(tag.hidden)continue
-
-  const gap=clamp(mw*.032,22,44),margin=Math.min(W/2-2,tag.offsetWidth*.57+7)
-
-  const cx=clamp(px,margin,W-margin),cy=clamp(py+d*gap,20,H-20)
-
-  let a={x:cx,y:cy,w:tag.offsetWidth/2+3,h:tag.offsetHeight/2+2}
-
-  const hit=()=>taken.some(b=>Math.abs(a.x-b.x)<a.w+b.w&&Math.abs(a.y-b.y)<a.h+b.h)
-
-  if(hit()){
-
-   for(const dy of [-34,34,-65,65]){a.y=clamp(cy+dy,20,H-20);if(!hit())break}
-
+  for(const dx of [0,...steps.slice(1).flatMap(v=>[-v,v])])for(const dy of [0,...steps.slice(1).flatMap(v=>[-v,v])]){
+   const a={x:clamp(cx+dx,w,W-w),y:clamp(cy+dy,h,H-h),w,h};
+   if(taken.some(b=>Math.abs(a.x-b.x)<a.w+b.w&&Math.abs(a.y-b.y)<a.h+b.h))continue;
+   const cost=(a.x-cx)**2+(a.y-cy)**2*1.6;
+   if(cost<score){score=cost;best=a}
   }
-
-  taken.push(a);tag.style.left=a.x+'px';tag.style.top=a.y+'px'
-
+  // At extreme zoom or tiny viewport, never float a label on a different building.
+  if(!best){tag.hidden=true;continue}
+  taken.push(best);tag.style.left=best.x+'px';tag.style.top=best.y+'px';
  }
-
 }
-
-
 
 let openPlace,refreshShops;
 
