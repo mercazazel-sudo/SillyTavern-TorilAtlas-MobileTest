@@ -680,7 +680,7 @@ body{display:flex;flex-direction:column}
 :root[data-atlas-design] #mapPane #shopLabels .tag{max-width:min(108px,28vw)}
 :root[data-atlas-design] #mapPane #shopLabels .tag:before,:root[data-atlas-design] #mapPane #shopLabels .tag:after,:root[data-atlas-design] #mapPane #labels .tag:before,:root[data-atlas-design] #mapPane #labels .tag:after{display:none!important}
 }
-</style><style id="mobile-frosted-building-tags">@media(max-width:760px){:root[data-atlas-design] #mapPane #shopLabels .tag{font-size:clamp(9px,2.25vw,10.5px)!important;font-weight:600!important;padding:2px 3px!important;line-height:1.04!important;border-radius:4px!important;border:1px solid rgba(246,242,231,.24)!important;background:rgba(39,37,34,.48)!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);color:#fffdf6!important;text-shadow:0 1px 2px #25211d;box-shadow:none!important}:root[data-atlas-design] #mapPane #shopLabels .tag.lit{background:rgba(44,40,33,.72)!important;border-color:rgba(244,229,199,.7)!important}}</style></head>
+</style><style id="mobile-frosted-building-tags">@media(max-width:760px){:root[data-atlas-design] #mapPane #shopLabels .tag{font-size:clamp(9px,2.25vw,10.5px)!important;font-weight:600!important;padding:2px 3px!important;line-height:1.04!important;border-radius:4px!important;border:1px solid rgba(246,242,231,.24)!important;background:rgba(39,37,34,.48)!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);color:#fffdf6!important;text-shadow:0 1px 2px #25211d;box-shadow:none!important}:root[data-atlas-design] #mapPane #shopLabels .tag.lit{background:rgba(44,40,33,.72)!important;border-color:rgba(244,229,199,.7)!important}}</style><style id="mobile-single-line-building-tags">@media(max-width:760px){:root[data-atlas-design] #mapPane #shopLabels .tag{white-space:nowrap!important;width:max-content!important;max-width:none!important;overflow-wrap:normal!important}}</style></head>
 
 <body><nav id="designRail" aria-label="Сравнить оформление Атласа">
 
@@ -1637,7 +1637,7 @@ function positionMobileShops(){
   const left=poly.length?Math.min(...xs):px-24,right=poly.length?Math.max(...xs):px+24,top=poly.length?Math.min(...ys):py-24,bottom=poly.length?Math.max(...ys):py+24;
   b.hidden=right<0||left>W||bottom<0||top>H;if(b.hidden)continue;
   b.textContent=(north&&shortNames[p.id])||p.name;b.title=p.name;b.setAttribute('aria-label',p.name);
-  b.style.maxWidth=Math.round(clamp((right-left)*.74,42,Math.min(96,W*.27)))+'px';
+  b.style.maxWidth='none';
   const w=b.offsetWidth/2+1,h=b.offsetHeight/2+1;
   const preferred=clamp(bottom-h-3,top+h,H-h),centre=(left+right)/2;
   function spans(y){let cross=[];for(let i=0;i<poly.length;i++){const a=poly[i],z=poly[(i+1)%poly.length];if((a[1]<=y&&z[1]>y)||(z[1]<=y&&a[1]>y))cross.push(a[0]+(y-a[1])*(z[0]-a[0])/(z[1]-a[1]))}cross.sort((a,b)=>a-b);let segments=[];for(let i=0;i+1<cross.length;i+=2)segments.push([cross[i],cross[i+1]]);return segments}
