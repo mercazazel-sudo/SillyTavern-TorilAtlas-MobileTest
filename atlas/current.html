@@ -680,7 +680,7 @@ body{display:flex;flex-direction:column}
 :root[data-atlas-design] #mapPane #shopLabels .tag{max-width:min(108px,28vw)}
 :root[data-atlas-design] #mapPane #shopLabels .tag:before,:root[data-atlas-design] #mapPane #shopLabels .tag:after,:root[data-atlas-design] #mapPane #labels .tag:before,:root[data-atlas-design] #mapPane #labels .tag:after{display:none!important}
 }
-</style></head>
+</style><style id="mobile-frosted-building-tags">@media(max-width:760px){:root[data-atlas-design] #mapPane #shopLabels .tag{font-size:clamp(9px,2.25vw,10.5px)!important;font-weight:600!important;padding:2px 3px!important;line-height:1.04!important;border-radius:4px!important;border:1px solid rgba(246,242,231,.24)!important;background:rgba(39,37,34,.48)!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);color:#fffdf6!important;text-shadow:0 1px 2px #25211d;box-shadow:none!important}:root[data-atlas-design] #mapPane #shopLabels .tag.lit{background:rgba(44,40,33,.72)!important;border-color:rgba(244,229,199,.7)!important}}</style></head>
 
 <body><nav id="designRail" aria-label="Сравнить оформление Атласа">
 
@@ -1629,34 +1629,33 @@ function showShops(on){
 function positionMobileShops(){
  const spec=laneSpec(),north=spec.list===northDestinations;
  const shortNames={'trollskull-manor':'Троллий Череп','book-wyrms-treasure':'Книжный змей','tigers-eye':'Глаз тигра','corellons-crown':'Корона Кореллона','steam-and-steel':'Пар и сталь','bent-nail':'Кривой гвоздь'};
- const bottom=new Set(['bent-nail','corellons-crown','steam-and-steel']);
- const taken=[];const rows=new Map([[-1,[]],[1,[]]]);
+ const taken=[];
  for(const p of destinations){
-  const b=p.tag,[x,y,d]=p.anchor;const px=ox+mw*x/spec.width,py=oy+mh*y/spec.height;
-  b.hidden=px<0||px>W||py<0||py>H;if(b.hidden)continue;
+  const b=p.tag,[ax,ay]=p.anchor;
+  const poly=String(p.points||'').trim().split(/\s+/).map(v=>v.split(',').map(Number)).filter(v=>v.length===2&&Number.isFinite(v[0])&&Number.isFinite(v[1])).map(([x,y])=>[ox+mw*x/spec.width,oy+mh*y/spec.height]);
+  const xs=poly.map(v=>v[0]),ys=poly.map(v=>v[1]),px=ox+mw*ax/spec.width,py=oy+mh*ay/spec.height;
+  const left=poly.length?Math.min(...xs):px-24,right=poly.length?Math.max(...xs):px+24,top=poly.length?Math.min(...ys):py-24,bottom=poly.length?Math.max(...ys):py+24;
+  b.hidden=right<0||left>W||bottom<0||top>H;if(b.hidden)continue;
   b.textContent=(north&&shortNames[p.id])||p.name;b.title=p.name;b.setAttribute('aria-label',p.name);
-  const dir=north?(bottom.has(p.id)?1:-1):(d>=0?1:-1);
-  const vals=String(p.points||'').trim().split(/\s+/).map(v=>v.split(',').map(Number)).filter(v=>v.length===2&&Number.isFinite(v[1]));
-  const edge=vals.length?(dir<0?Math.min(...vals.map(v=>v[1])):Math.max(...vals.map(v=>v[1]))):y;
-  const w=b.offsetWidth/2+2,h=b.offsetHeight/2+2;
-  const bx=clamp(px,w,W-w),by=clamp(oy+mh*edge/spec.height+dir*(h+4),h,H-h);
-  rows.get(dir).push({b,x:bx,y:by,w,h,dir});
- }
- for(const row of rows.values()){
-  row.sort((a,b)=>a.x-b.x);
-  for(const a of row){let best=null,score=Infinity;
-   for(let dy=0;dy<=45;dy+=5)for(let dx=0;dx<=55;dx+=5)for(const sign of dx?[-1,1]:[0]){
-    const x=clamp(a.x+dx*sign,a.w,W-a.w),y=clamp(a.y+a.dir*dy,a.h,H-a.h);
-    if(taken.some(b=>Math.abs(x-b.x)<a.w+b.w&&Math.abs(y-b.y)<a.h+b.h))continue;
-    const cost=dx*dx+dy*dy*1.6;if(cost<score){score=cost;best={x,y,w:a.w,h:a.h}}
-   }
-   if(!best){a.b.hidden=true;continue}taken.push(best);a.b.style.left=best.x+'px';a.b.style.top=best.y+'px';
-  }
+  b.style.maxWidth=Math.round(clamp((right-left)*.74,42,Math.min(96,W*.27)))+'px';
+  const w=b.offsetWidth/2+1,h=b.offsetHeight/2+1;
+  const preferred=clamp(bottom-h-3,top+h,H-h),centre=(left+right)/2;
+  function spans(y){let cross=[];for(let i=0;i<poly.length;i++){const a=poly[i],z=poly[(i+1)%poly.length];if((a[1]<=y&&z[1]>y)||(z[1]<=y&&a[1]>y))cross.push(a[0]+(y-a[1])*(z[0]-a[0])/(z[1]-a[1]))}cross.sort((a,b)=>a-b);let segments=[];for(let i=0;i+1<cross.length;i+=2)segments.push([cross[i],cross[i+1]]);return segments}
+  let best=null,score=Infinity;
+  for(let dy=0;dy<=Math.max(14,(bottom-top)*.34);dy+=3){const y=clamp(preferred-dy,h,H-h);for(const [l,r] of spans(y)){
+    const near=clamp((l+r)*.5+(r-l)*.08,w,W-w);for(const x of [near,clamp(centre,w,W-w)]){
+     if(taken.some(z=>Math.abs(x-z.x)<w+z.w&&Math.abs(y-z.y)<h+z.h))continue;
+     const over=Math.max(0,l-(x-w))+Math.max(0,x+w-r),cost=over*8+dy+Math.abs(x-centre)*.2;
+     if(cost<score){score=cost;best={x,y,w,h}}
+    }
+  }}
+  if(!best){const x=clamp(centre,w,W-w),y=clamp(preferred,h,H-h);if(taken.some(z=>Math.abs(x-z.x)<w+z.w&&Math.abs(y-z.y)<h+z.h)){b.hidden=true;continue}best={x,y,w,h}}
+  taken.push(best);b.style.left=best.x+'px';b.style.top=best.y+'px';
  }
 }
 function positionShops(){
  if(W<=760){if(!shopLabels.hidden)positionMobileShops();return}
- for(const p of destinations){if(p.tag&&p.tag.textContent!==p.name)p.tag.textContent=p.name}
+ for(const p of destinations){if(p.tag){p.tag.style.maxWidth='';if(p.tag.textContent!==p.name)p.tag.textContent=p.name}}
 
  if(shopLabels.hidden)return
 
