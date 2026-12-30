@@ -1110,21 +1110,29 @@ function mobileDistrictFont(){return Math.round(clamp(8.5*Math.sqrt(zoom),8.5,13
 function districtContains(region,x,y){let inside=false,poly=region.poly;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)inside=!inside}return inside}
 function positionMobileDistrictLabels(){
  const font=mobileDistrictFont()+'px';if(labels.style.getPropertyValue('--district-tag-font')!==font){labels.style.setProperty('--district-tag-font',font);measureLabels()}
- const taken=reserved.slice();
- for(const [i,r] of regions.entries()){
+ const taken=reserved.slice();const order=[...regions.keys()].sort((a,b)=>{const priority=r=>r.id==='dead'?0:r.id==='castle'?1:2;return priority(regions[a])-priority(regions[b])});
+ for(const i of order){const r=regions[i];
   const b=labels.children[i];b.hidden=false;
   const w=b.offsetWidth/2+2,h=b.offsetHeight/2+2,[ax,ay]=r.anchor;
   const px=ox+ax*mw/1497.6,py=oy+ay*mh/998.4;
+  const xs=r.poly.map(a=>ox+a[0]*mw/1497.6),ys=r.poly.map(a=>oy+a[1]*mh/998.4),left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+  if(right<0||left>W||bottom<0||top>H){b.hidden=true;continue}
   let best=null,score=Infinity;
-  const art=mobileDistrictLandmarks.filter(a=>a.i===i).map(a=>{const [l,t,rr,bb]=a.box;return [ox+l*mw,oy+t*mh,ox+rr*mw,oy+bb*mh]});
-  function candidate(x,y){if(x<w||y<h||x>W-w||y>H-h||!districtContains(r,(x-ox)*1497.6/mw,(y-oy)*998.4/mh))return;
-   if(taken.some(a=>Math.abs(x-a.x)<w+a.w&&Math.abs(y-a.y)<h+a.h))return;
-   let loss=(x-px)**2+(y-py)**2;for(const [l,t,rr,bb] of art){const dx=Math.max(0,Math.min(x+w,rr)-Math.max(x-w,l)),dy=Math.max(0,Math.min(y+h,bb)-Math.max(y-h,t));loss+=dx*dy*90}
+  const art=mobileDistrictLandmarks.map(a=>{const [l,t,rr,bb]=a.box;return [ox+l*mw,oy+t*mh,ox+rr*mw,oy+bb*mh]}).filter(([l,t,rr,bb])=>rr>left-w&&l<right+w&&bb>top-h&&t<bottom+h);
+  function candidate(x,y,allowOverlap=false){if(x<w||y<h||x>W-w||y>H-h||!districtContains(r,(x-ox)*1497.6/mw,(y-oy)*998.4/mh))return;
+   let overlap=0;for(const a of taken){const dx=Math.max(0,Math.min(x+w,a.x+a.w)-Math.max(x-w,a.x-a.w)),dy=Math.max(0,Math.min(y+h,a.y+a.h)-Math.max(y-h,a.y-a.h));overlap+=dx*dy}
+   if(overlap&&!allowOverlap)return;
+   let loss=(x-px)**2+(y-py)**2+overlap*500;for(const [l,t,rr,bb] of art){const dx=Math.max(0,Math.min(x+w,rr)-Math.max(x-w,l)),dy=Math.max(0,Math.min(y+h,bb)-Math.max(y-h,t));loss+=dx*dy*(r.id==='castle'?280:120)}
    if(loss<score){score=loss;best={x,y,w,h}}
   }
   const cx=clamp(px,w,W-w),cy=clamp(py,h,H-h);candidate(cx,cy);
   for(const d of [8,16,24,34,46,62])for(const dx of [-d,0,d])for(const dy of [-d,0,d])if(dx||dy)candidate(cx+dx,cy+dy);
-  if(!best){b.hidden=true;continue}taken.push(best);b.style.left=best.x+'px';b.style.top=best.y+'px';
+  // Search all visible interior points for the smaller districts, even if the original anchor is outside the visible portion.
+  const x0=Math.max(w,left),x1=Math.min(W-w,right),y0=Math.max(h,top),y1=Math.min(H-h,bottom);
+  if(x1>=x0&&y1>=y0){for(let j=0;j<=6;j++)for(let k=0;k<=6;k++)candidate(x0+(x1-x0)*j/6,y0+(y1-y0)*k/6)}
+  if(!best&&x1>=x0&&y1>=y0){for(let j=0;j<=8;j++)for(let k=0;k<=8;k++)candidate(x0+(x1-x0)*j/8,y0+(y1-y0)*k/8,true)}
+  if(!best){const x=clamp((left+right)/2,w,W-w),y=clamp((top+bottom)/2,h,H-h);best={x,y,w,h}}
+  taken.push(best);b.style.left=best.x+'px';b.style.top=best.y+'px';
  }
 }
 function positionLabels(){
